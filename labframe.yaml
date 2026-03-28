@@ -1,0 +1,35 @@
+instruments:
+  dut_supply:
+    driver: rigol.dp832a
+    resource: "TCPIP0::192.168.1.10::INSTR"
+    label: "DUT Power Supply"
+
+  dc_load:
+    driver: rigol.dl3021
+    resource: "USB0::0x1AB1::0x0E11::DL3A123456::0::INSTR"
+    label: "Electronic Load"
+
+  multimeter:
+    driver: rigol.dm3068
+    resource: "TCPIP0::192.168.1.11::INSTR"
+    label: "Bench Multimeter"
+
+  oscilloscope:
+    driver: rigol.ds1054z
+    resource: "TCPIP0::192.168.1.12::INSTR"
+    label: "4-Channel Scope"
+
+  spectrum_analyser:
+    driver: rigol.dsa815
+    resource: "TCPIP0::192.168.1.13::INSTR"
+    label: "Spectrum Analyser"
+
+  sig_gen:
+    driver: rigol.dg1022z
+    resource: "USB0::0x1AB1::0x0642::DG1ZA123456::0::INSTR"
+    label: "Signal Generator"
+
+safety:
+  global_voltage_max: 50.0
+  global_current_max: 10.0
+  on_violation: shutdown_all
