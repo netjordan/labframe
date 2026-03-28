@@ -37,7 +37,7 @@ pytest --labframe-html report.html
 GitHub Actions workflows are included for CI and PyPI publishing:
 
 - `.github/workflows/ci.yml` runs unit tests and validates the built package on pushes and pull requests.
-- `.github/workflows/publish.yml` publishes to PyPI on tags matching `v*` or by manual workflow dispatch.
+- `.github/workflows/publish.yml` publishes to PyPI on tags matching `v*` or by manual workflow dispatch, then creates a GitHub Release for the same tag and attaches the built `dist/` artifacts.
 
 Recommended PyPI setup is Trusted Publishing:
 
@@ -55,6 +55,8 @@ git push origin v0.1.0
 ```
 
 If you prefer API-token publishing instead of Trusted Publishing, replace the publish step with a token-based upload and store the token in GitHub Actions secrets.
+
+PyPI-facing metadata is declared in `pyproject.toml`, including project URLs, classifiers, and author details, so the package page renders cleanly once published.
 
 Example:
 

@@ -8,6 +8,24 @@ version = "0.1.0"
 description = "Pytest-native electronic hardware test framework"
 readme = "README.md"
 requires-python = ">=3.10"
+authors = [
+    { name = "Jordan Cook", email = "jordan@jc.me.uk" },
+]
+keywords = ["pytest", "electronics", "hardware-test", "scpi", "instrumentation", "rigol"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Framework :: Pytest",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Manufacturing",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Software Development :: Testing",
+    "Topic :: System :: Hardware",
+]
 dependencies = [
     "pyvisa>=1.14",
     "pyvisa-py>=0.7",
@@ -22,6 +40,11 @@ dependencies = [
 camera = ["opencv-python>=4.8"]
 report = ["pytest-html>=4.0"]
 dev = ["pytest", "black", "ruff", "mypy"]
+
+[project.urls]
+Homepage = "https://github.com/netjordan/labframe"
+Repository = "https://github.com/netjordan/labframe"
+Issues = "https://github.com/netjordan/labframe/issues"
 
 [project.entry-points."pytest11"]
 labframe = "labframe.plugin"
